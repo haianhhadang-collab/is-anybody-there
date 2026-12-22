@@ -569,7 +569,14 @@
     if (v.tranh) {
       var anhHs = taoAnhNV(v); anhHs.className = "nv-tho";
       if (nvId) { e.setAttribute("data-nv", nvId); anhHs.setAttribute("data-goc", v.tranh); }   // 11/12: để đổi tư thế theo câu thoại anhHs.style.animationDelay = (-Math.random() * 4).toFixed(2) + "s";   // 30/11: NPC thở, nhún nhẹ
-      e.appendChild(anhHs);
+      if (v.hi) {
+        // 22/12 khuya: ô chạm bám theo thân hình; ảnh vuông đặt trong một khung bọc, lệch dx, dy so với ô; lật gương, xoay ở khung bọc để không đè nhịp thở của ảnh
+        var boc = el("span", "nv-boc");
+        boc.style.height = (v.hi * 100).toFixed(2) + "%"; boc.style.left = ((v.dx || 0) * 100).toFixed(2) + "%"; boc.style.top = ((v.dy || 0) * 100).toFixed(2) + "%";
+        var bien = (v.xoay ? "rotate(" + v.xoay + "deg) " : "") + (v.lat ? "scaleX(-1)" : "");
+        if (bien) boc.style.transform = bien;
+        boc.appendChild(anhHs); e.appendChild(boc);
+      } else e.appendChild(anhHs);
     } else if (v.icon || d.di_toi) {
       var coIc = Math.round((v.co || Math.min(d.w * 16 / 9, d.h) * 0.8) * sanH);
       var laChu = v.icon && /^[A-Z][A-Z _]*$/.test(v.icon);   // 3/12: điểm chạm chỉ là chữ cái → mảnh chữ cổ

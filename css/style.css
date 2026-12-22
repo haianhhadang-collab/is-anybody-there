@@ -319,6 +319,8 @@ button { font-family: inherit; }
 .hs img { max-width: 100%; max-height: 100%; pointer-events: none; }
 /* 6/12: ảnh nhân vật vuông 512×512, thân người chỉ chiếm khoảng nửa bề ngang: co theo chiều cao ô, hai lề trong suốt được tràn ra ngoài ô (trước đây bị bề ngang ô ép nhỏ còn 60–70%). */
 .hs img.nv-tho { max-width: none; height: 100%; width: auto; flex: 0 0 auto; }
+.hs .nv-boc { position: relative; flex: 0 0 auto; display: flex; align-items: flex-end; justify-content: center; aspect-ratio: 1 / 1; pointer-events: none; transform-origin: 50% 50%; }
+.hs .nv-boc img.nv-tho { height: 100%; width: 100%; }
 .hs .icon { pointer-events: none; line-height: 1; }
 .hs .nhan { position: absolute; left: 50%; top: -6px; transform: translate(-50%, -100%); white-space: nowrap; padding: 3px 12px; border-radius: 8px; font-size: 15px; font-weight: 700;
   color: #fff; background: linear-gradient(#3a3245, #2a2433); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 2px #17121d; pointer-events: none; }
