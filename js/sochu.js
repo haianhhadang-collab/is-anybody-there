@@ -332,7 +332,7 @@
         ? esc(U.t({ vi: "Đã sáng! Kéo trang phép thuật vào vầng sáng trong cảnh.", en: "Ready! Drag it to the glowing ring." }))
         : esc(U.t({ vi: "Đã có " + co + "/" + can.length + " từ phép thuật" + (soThuong ? " (thêm " + soThuong + " từ thưởng)" : ""),
           en: co + "/" + can.length + " magic words" + (soThuong ? " (+" + soThuong + " bonus)" : "") }))));
-      if (st.phep[p] && ph.lenh) (function (ph) { c.onclick = function () { CTP.audio.doc(ph.lenh.en); U.bao(ph.lenh.en); }; })(ph);
+      if (st.phep[p] && ph.lenh) (function (ph) { c.onclick = function () { if (ph.lenh.g && CTP.audio.docThoai) CTP.audio.docThoai(ph.lenh, ph.lenh.en, ph.lenh.ai || "leo"); else CTP.audio.doc(ph.lenh.en); U.bao(ph.lenh.en); }; })(ph);
       giay.appendChild(c);
     }
     if (!n) giay.appendChild(el("div", "dong", esc(U.tt("Truyện này chưa có trang phép thuật.", "This story has no magic pages yet."))));

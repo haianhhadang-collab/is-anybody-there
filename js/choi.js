@@ -1099,7 +1099,7 @@
     app.appendChild(man);
     setTimeout(function () { man.className += " hien"; }, 20);
     setTimeout(function () { sach.className += " mo"; CTP.audio.sfx("trang"); }, 450);
-    setTimeout(function () { CTP.audio.doc(lenh.en); }, 600);
+    setTimeout(function () { if (lenh.g && CTP.audio.docThoai) CTP.audio.docThoai(lenh, lenh.en, lenh.ai || "leo"); else CTP.audio.doc(lenh.en); }, 600);   // 22/12 Session 5: câu kích hoạt có giọng Leo thu sẵn
     // 30/11: tám hệ phép dùng bộ hiệu ứng cổ tích (dream-ui/js/spells.js): dải phép bay từ sách tới vầng sáng, hình đáp riêng từng hệ
     if (CTP.coHieuUngPhep && CTP.coHieuUngPhep(maPhep)) {
       setTimeout(function () {
